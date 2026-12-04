@@ -44,22 +44,34 @@ Considering that there are no official "regions" of Iowa, our team grouped them 
                   }
 
 ## Results of the Analysis
-Question 1: After splitting the regions into categories seen above, we discovered that the region with the highest alcohol purchases was in the central region of Iowa. Their drink of choice through how the citizens spend their money is Vodka with $21712199.19 spent throughout the year. The most popular drink by volume is also vodka, with a volume of 1930560.83 liters. The states preference for vodka is mostly consistent across the board with only counties not specified to a region preferring spiced rum. The output of the data can be seen in the table below:
+Question 1: After splitting the regions into categories seen above, we discovered that the region with the highest alcohol purchases was in the central region of Iowa. Their drink of choice through how the citizens spend their money is Vodka with $21712199.19 spent throughout the year. The most popular drink by volume is also vodka, with a volume of 1930560.83 liters. The states preference for vodka is mostly consistent across the board with only counties not specified to a region preferring spiced rum. The output of the data can be seen in the output below:
 
 Most popular by money
+
 Central | AMERICAN VODKAS | 21712199.15 dollars | 1930560.83 liters
+
 Northeast | AMERICAN VODKAS | 17073972.67 dollars | 1606493.39 liters
+
 Northwest | CANADIAN WHISKIES | 8421345.34 dollars | 614921.51 liters
+
 Southeast | AMERICAN VODKAS | 12419139.75 dollars | 1185399.47 liters
+
 Southwest | CANADIAN WHISKIES | 3585206.35 dollars | 206291.38 liters
+
 unknown | SPICED RUM | 16780.5 dollars | 1086.75 liters
 
 Most popular by volume
+
 Central | AMERICAN VODKAS | 21712199.15 dollars | 1930560.83 liters
+
 Northeast | AMERICAN VODKAS | 17073972.67 dollars | 1606493.39 liters
+
 Northwest | AMERICAN VODKAS | 6754508.19 dollars | 639294.14 liters
+
 Southeast | AMERICAN VODKAS | 12419139.75 dollars | 1185399.47 liters
+
 Southwest | AMERICAN VODKAS | 3465706.98 dollars | 334891.54 liters
+
 unknown | SPICED RUM | 16780.5 dollars | 1086.75 liters
 
 
