@@ -77,10 +77,27 @@ unknown | SPICED RUM | 16780.5 dollars | 1086.75 liters
 
 Question 2: Our results showed that Polk County had the highest liquor sales in Iowa, with a total of approximately $99.03 million in 2021. When comparing the five regions, Central Iowa had the highest total liquor sales at approximately $151.92 million, followed by Northeast Iowa at $115.70 million and Southeast Iowa at $84.20 million. Northwest Iowa had approximately $49.23 million, while Southwest Iowa had the lowest total at $27.02 million. We also compared average sales per county to account for the different numbers of counties in each region. Central Iowa had the highest average at approximately $9.50 million per county, while Southwest Iowa had the lowest at approximately $1.69 million per county.
 
-### Command-line Output
+
+**Command-line Output**
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/87263235-0de5-49cb-ba3c-ffa4303b148e" width="450" alt="Question 2 command-line results">
+</p>
+
+**T-Test**
+
+To further investigate these differences, we performed a Welch's t-test comparing Central Iowa with the other four regions combined. Central Iowa was selected because it had the highest average sales during our initial analysis. 
+
+Our null hypothesis (H0) was that the two groups had equal mean county sales, while the alternative hypothesis (H1) was that their means differed. We used a significance level of 0.05. 
+
+The t-test produced a t-statistic of 1.0144 and a p-value of 0.32606. Since the p-value was greater than 0.05, we failed to reject the null hypothesis. This means we did not find enough statistical evidence to conclude that the two groups had different mean county sales. 
+
+Another important finding was how much Polk County affected Central Iowa's average. When we removed Polk County from the calculation, Central Iowa's average dropped from $9.50 million to approximately $3.53 million. This was much closer to the $3.33 million average of the other four regions combined. 
+
+**Command-line Output**
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/56634356-7132-4772-9965-a8e18ea53efb" width="450" alt="Question 2 command-line results">
 </p>
 
 ### Graph
@@ -100,7 +117,7 @@ Question 3: Through a percent lift, T-test, and peak day analysis, it was determ
 ## Conclusions from the Analysis
 Question 1: The result of question 1 was partially surprising. The central region of Iowa having the most sales revenue was predicted due to it being one of the few majorly Urban regions of the generally rural state. However, what is shocking is the choice of alcohol. We predicted that beer was going to be the most popular due to the cheap cost and high volume per dollar. On top of that, American Vodka was the overall pick for each region in the state rather than the data being dominated by one high population region. 
 
-Question 2: Based on our results, liquor sales were not evenly distributed across Iowa in 2021. Central Iowa had the highest total sales and average sales per county, while Southwest Iowa had the lowest in both categories. One possible reason for these differences is that some regions contain larger cities and more retailers. For example, Polk County is located in Central Iowa and accounts for a large portion of that region's sales. However, our current analysis does not determine whether population size or retailer concentration explains these differences.
+Question 2: Our results showed that Polk County had the highest liquor sales in Iowa, while Central Iowa had the highest regional average. However, removing Polk County caused Central Iowa's average to drop by approximately 63%, showing how much one county influenced the results. Our Welch's t-test also found no statistically significant difference between Central Iowa and the other regions (p = 0.32606). Overall, this showed us that regional sales averages can be heavily influenced by individual counties, and additional population data would help explain these differences.
 
 Question 3: From the results, we can determine that on the day of the holidays, the sales were average or zero depending on whether the store was open, and the weeks leading up to the holiday had above average sales. This follows our predictions as people typically stock up on alcohol the week before the holiday and any parties they may be hosting. From the tests run, the sales on the holidays are not significantly larger than the average day but there may be a trend in the weeks before holidays.
 
@@ -114,9 +131,13 @@ For question 1:
 - Find a census file for the year you want to analyze and input it in the Census_data variable
 - Run the file
 
+For question 2: 
+- Open `Project Work/Question_2.py`.
+- Run the program using `Data/Processed Data/county_totals_2021.csv`.
+- The program assigns counties to five regions and excludes unknown counties.
+- It calculates regional sales, performs a Welch's t-test, and compares Central Iowa with and without Polk County.
+- The program generates `question2_region_sales.png`.
 
-
-Question 2: We plan to further investigate regional differences and consider statistical testing to determine whether the differences are significant. 
 
 ## References/Source files:
 List all the references the group used for the project, including journal & conference papers, GitHub repositories, open-source files, etc.
