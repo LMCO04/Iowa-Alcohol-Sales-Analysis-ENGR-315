@@ -1,6 +1,7 @@
 # Import libraries
 import numpy as np
 import pandas as pd
+import re as re
 
 # Load in CSV files
 separated = ['../sales_data/iowa_liquor_sales_2021_1.csv', '../sales_data/iowa_liquor_sales_2021_2.csv', 
@@ -57,11 +58,13 @@ def get_region(county):
 
 complete_data["region"] = complete_data["county_name"].apply(get_region)
 
-print(complete_data[complete_data["region"] == "Unknown"]["county_name"].unique())
+print()
+
+# Uncomment to check data type and list
+# print(complete_data[complete_data["region"] == "unknown"]["county_name"].unique())
 
 
 ### Question 1: What type of alcohol is the most popular in each region of Iowa and what volume/cost was purchased? ###
-
 
 # Puts all rows of the same region and alc type into a group wuhile sum adds the dollars and liters in each group
 
@@ -73,22 +76,36 @@ def sort_type(data):
 
     return totals
 
-def find_top(totals, column):
-    results = []
+def find_top_price(totals, column):
+    
     for region in totals["region"].unique():
         rows = totals[totals["region"] == region]
         rows = rows.sort_values(column, ascending = False)
         top = rows.iloc[0]
-        print(region, "|", top["category_name"], "|", round(top["sales_dollars"], 2), "dollars |", round(top["sales_liters"], 2), "liters")
+        print(region, "|", top["category_name"], "|", round(top["sales_dollars"], 2), "dollars")
         
-        return
+    return
+
+
+def find_top_volume(totals, column):
+    
+    for region in totals["region"].unique():
+        rows = totals[totals["region"] == region]
+        rows = rows.sort_values(column, ascending = False)
+        top = rows.iloc[0]
+        print(region, "|", top["category_name"], "|", round(top["sales_liters"], 2), "liters")
+        
+    return
+
 
 totals = sort_type(complete_data)
 
-print("Most popular by money")
-find_top(totals, "sales_dollars")
+print("Most Popular by Sales Money")
+find_top_price(totals, "sales_dollars")
 
 print()
 
-print("Most popular by volume")
-find_top(totals, "sales_liters")
+print("Most Popular by Sales Volume")
+find_top_volume(totals, "sales_liters")
+
+print()

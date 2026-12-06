@@ -1,0 +1,275 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load in CSV files
+separated = ['../sales_data/iowa_liquor_sales_2021_1.csv', '../sales_data/iowa_liquor_sales_2021_2.csv', 
+             '../sales_data/iowa_liquor_sales_2021_3.csv', '../sales_data/iowa_liquor_sales_2021_4.csv', 
+             '../sales_data/iowa_liquor_sales_2021_5.csv']
+
+complete_data = pd.concat((pd.read_csv(f) for f in separated), ignore_index = True)
+
+#Test CSV load
+# print('test')
+# print(complete_data.head())
+
+# Sort data into region
+regions = {
+    "Northwest": ["Lyon", "Osceola", "Dickinson", "Emmet", "Sioux", "O'Brien", "Clay",
+                  "Palo Alto", "Plymouth", "Cherokee", "Buena Vista", "Pocahontas",
+                  "Humboldt", "Woodbury", "Ida", "Sac", "Calhoun", "Webster",
+                  "Monona", "Crawford", "Carroll"],
+
+    "Northeast": ["Winnebago", "Worth", "Mitchell", "Howard", "Winneshiek", "Allamakee",
+                  "Hancock", "Cerro Gordo", "Floyd", "Chickasaw", "Kossuth", "Wright",
+                  "Franklin", "Butler", "Bremer", "Fayette", "Clayton", "Black Hawk",
+                  "Buchanan", "Delaware", "Dubuque", "Grundy", "Benton", "Linn",
+                  "Jones", "Jackson", "Clinton"],
+
+    "Central":   ["Greene", "Boone", "Story", "Hamilton", "Hardin", "Marshall", "Tama",
+                  "Poweshiek", "Dallas", "Polk", "Jasper", "Guthrie", "Madison",
+                  "Warren", "Marion", "Mahaska"],
+
+    "Southwest": ["Harrison", "Shelby", "Audubon", "Pottawattamie", "Cass", "Adair",
+                  "Mills", "Montgomery", "Adams", "Fremont", "Page", "Taylor",
+                  "Ringgold", "Union", "Clarke", "Decatur"],
+
+    "Southeast": ["Lucas", "Wayne", "Appanoose", "Monroe", "Wapello", "Davis",
+                  "Van Buren", "Jefferson", "Keokuk", "Washington", "Henry",
+                  "Des Moines", "Lee", "Louisa", "Muscatine", "Scott", "Johnson",
+                  "Iowa", "Cedar"],
+}
+
+# sorts data and checks if couties exist in a region
+county_to_region= {}
+for region, counties in regions.items():
+    for c in counties:
+        county_to_region[c.upper()] = region
+
+def get_region(county):
+   
+   county = str(county).upper().strip() # Standardizes data to keep values consistent
+   
+   if county in county_to_region:
+       return county_to_region[county]
+   
+   return "unknown"
+
+complete_data["region"] = complete_data["county_name"].apply(get_region)
+
+print()
+
+
+### ------------------------------------------------
+### Linear Regression Addon to Question 1: How does distance from the Central region affect what is bought in each county? ###
+### ------------------------------------------------
+
+
+
+Census_data = "../sales_data/2021_Gaz_counties_national.txt"   
+
+# Gets a latitude/longitude point for the middle of each Iowa county
+def load_county_points(path):
+    
+    census = pd.read_csv(path, sep="\t")    # Tells pandas to read a tab-separated file
+    census.columns = census.columns.str.strip()        # the last column name has hidden spaces
+
+    iowa = census[census["USPS"] == "IA"].copy()    # Filters for Iowa counties and tosses out everything else
+    iowa["county_key"] = iowa["NAME"].str.replace(" County", "", regex=False).str.upper().str.strip()   # Removes "County" from the name for neatness and ease of naming
+    
+    # Convert the lat/lon columns to floats so math can be done on them
+    iowa["lat"] = iowa["INTPTLAT"].astype(float)
+    iowa["lon"] = iowa["INTPTLONG"].astype(float)
+
+    return iowa[["county_key", "lat", "lon"]]
+
+# Finds the middle of the Central region by average point of its counties
+def find_central_point(points):
+
+    central_names = [c.upper() for c in regions["Central"]] # Make sure the names match the county_key column in points
+
+    central = points[points["county_key"].isin(central_names)] # Checks is rows are in central region
+
+    return central["lat"].mean(), central["lon"].mean()
+
+# Straight-line distance in km between two lat/lon points (haversine formula)
+def distance_km(lat1, lon1, lat2, lon2):
+
+    # Convert degrees to radians for numpy functions
+    lat1, lon1 = np.radians(lat1), np.radians(lon1)
+    lat2, lon2 = np.radians(lat2), np.radians(lon2)
+
+    #Combines all directions to one distance value
+    a = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
+    # Takes a and multiplies it by Earth's radius to get the distance in km
+    b = 6371 * 2 * np.arcsin(np.sqrt(a))
+    return b
+
+# Adds up what was bought in each county, plus how many stores the county has
+def county_totals(data):
+    # Create a copy of the data to not modify the original and sets everything as strings to avoid errors with the groupby function
+    data = data.copy()
+    data["county_key"] = data["county_name"].astype(str).str.upper().str.strip()
+
+   # Group by county and sum the sales dollars, liters, bottles, and count the number of unique stores
+    totals = data.groupby("county_key").agg(
+        sales_dollars=("sales_dollars", "sum"),
+        sales_liters=("sales_liters", "sum"),
+        sales_bottles=("sales_bottles", "sum"),
+        num_stores=("store_no", "nunique"),
+    ).reset_index() #Makes dataframe a normal column again
+    return totals
+
+# Puts county totals and distance from the Central region into one table
+def build_table(data, points):
+
+    # Joins sales totals with the county points to get a table with all the relevant information for each county
+    totals = county_totals(data)
+    table = totals.merge(points, on="county_key", how="inner") # keeps only counties found on both tables
+
+    # Checks if any counties are missing from the Census file and prints them out
+    missing = set(totals["county_key"]) - set(table["county_key"])
+    if len(missing) > 0:
+        print("Counties that didn't match the Census file:", missing)
+
+    # Gets the center point of the central region and calculates every county's distance from it, adding that as a new column to the table
+    center_lat, center_lon = find_central_point(points)
+    table["distance_km"] = distance_km(center_lat, center_lon, table["lat"], table["lon"])
+    return table
+
+
+# Load and clean
+
+points = load_county_points(Census_data)
+table = build_table(complete_data, points)
+
+# Region for each county
+table["region"] = table["county_key"].map(county_to_region)
+# Removes counties that don't have a region 
+table = table.dropna(subset=["region"]).reset_index(drop=True)
+print(f"{len(table)} counties")
+
+
+# Qualitative -> quantitative: region becomes 0/1 columns
+
+# One 0/1 column per region and drop_first=True leaves out Central (the baseline)
+region_columns = pd.get_dummies(table["region"], prefix="region", drop_first=True, dtype=int)
+table = pd.concat([table, region_columns], axis=1)
+print(table["region"].value_counts())
+
+# Fit:  X b = y  by least squares
+
+OUTCOMES = ["sales_dollars", "sales_liters", "sales_bottles"]
+
+def fit(columns, outcome):
+    #Fit one outcome from the given columns. Returns (weights, R^2).
+    y = table[outcome].to_numpy()
+
+    # Build a column of 1s, then one column per input
+    X = np.column_stack([np.ones(len(table)), table[columns].to_numpy()])
+
+    # Least-squares weights. [0] keeps only the weights
+    b = np.linalg.lstsq(X, y, rcond=None)[0]
+
+    # R^2: how much of the variation in the outcome the model explains
+    residuals = y - X @ b
+    r_squared = 1 - np.sum(residuals ** 2) / np.sum((y - np.mean(y)) ** 2)
+    return b, r_squared
+
+# Inputs for regression
+stores = ["num_stores"]
+distance = ["distance_km"]
+direction = list(region_columns.columns)
+all_inputs = stores + distance + direction
+
+# Analyse the output values before plotting
+def analyze(outcome):
+    print("\n---", outcome, "---")
+
+    #R^2 as inputs added to see its contribution to the model
+    print("R^2 as inputs are added:")
+    print(f"  stores only                  {fit(stores, outcome)[1]:.2f}")
+    print(f"  + distance                   {fit(stores + distance, outcome)[1]:.2f}")
+    print(f"  + region                     {fit(all_inputs, outcome)[1]:.2f}")
+
+    # Full model weights and R^2
+    b, r_squared = fit(all_inputs, outcome)
+    print("\nFull model weights:")
+    print(f"  {'intercept':22s} {b[0]:12.2f}")
+
+    # Pair each name with a weight 
+    for name, weight in zip(all_inputs, b[1:]):
+        print(f"  {name:22s} {weight:12.2f}") # padds names for formatting and organization
+
+    # Drop group testing
+   
+    groups = {"stores": stores, "distance": distance, "region": direction}
+    print("\nR^2 lost when a group is dropped:")
+    for group_name, group_columns in groups.items():
+        remaining = [c for c in all_inputs if c not in group_columns]
+        print(f"  {group_name:20s} {r_squared - fit(remaining, outcome)[1]:.3f}")
+   
+    # Standardized weights: z-score every input so the weights can be compared
+    # (weight = change in the outcome for a one-standard-deviation change in that input)
+
+    y = table[outcome].to_numpy()
+    inputs = table[all_inputs].to_numpy(dtype=float)
+    z = (inputs - inputs.mean(axis=0)) / inputs.std(axis=0)
+    # Refit using z-scores
+    X_z = np.column_stack([np.ones(len(table)), z])
+    b_z = np.linalg.lstsq(X_z, y, rcond=None)[0]
+
+    # Beta weights: also divide by the standard deviation of the outcome, so they have no units
+    betas = b_z[1:] / np.std(y)
+
+    print("\nStandardized weights, largest first (per 1 std dev, and unitless beta):")
+    order = np.argsort(-np.abs(b_z[1:]))
+    for i in order:
+        print(f"  {all_inputs[i]:26s} {b_z[1 + i]:12.0f}   beta {betas[i]:+.2f}")
+
+
+# Full walkthrough for one outcome
+analyze("sales_dollars")
+
+# Short summary for all three outcomes
+print("\n--- Summary: distance weight and R^2 for each outcome ---")
+for outcome in OUTCOMES:
+    b, r2 = fit(all_inputs, outcome)
+    distance_weight = b[1 + all_inputs.index("distance_km")]
+    print(f"  {outcome:15s} distance weight {distance_weight:12.2f}   R^2 {r2:.2f}") # Formating changes
+
+# Plot: county totals vs. distance, with the fitted line
+
+def plot_regression(table, columns):
+    x_line = np.linspace(table["distance_km"].min(), table["distance_km"].max(), 100)
+    averages = table[columns].mean()
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+
+    for i, outcome in enumerate(OUTCOMES):
+        ax = axes[i]
+        b, r2 = fit(columns, outcome)
+
+        # Line inputs: every input held at its average, except distance which goes min to max
+        line_inputs = pd.DataFrame({c: averages[c] for c in columns}, index=range(100))
+        line_inputs["distance_km"] = x_line
+        X_line = np.column_stack([np.ones(100), line_inputs[columns].to_numpy()])
+        y_line = X_line @ b
+
+        # One dot per county, red line = model prediction
+        ax.scatter(table["distance_km"], table[outcome])
+        ax.plot(x_line, y_line, color="red")
+
+        # Label the 3 biggest counties so outliers are easy to spot
+        for _, row in table.nlargest(3, outcome).iterrows():
+            ax.annotate(row["county_key"], (row["distance_km"], row[outcome]))
+
+        ax.set_xlabel("Distance from Central region (km)")
+        ax.set_ylabel(outcome)
+        ax.set_title(f"{outcome} (R² = {r2:.2f})")
+
+    plt.tight_layout()
+    plt.show()
+
+
+plot_regression(table, all_inputs)
