@@ -109,7 +109,6 @@ Our results showed that Polk County had the highest liquor sales in Iowa, with a
 </p>
 
 **T-Test**
-
 To further investigate these differences, we performed a Welch's t-test comparing Central Iowa with the other four regions combined. Central Iowa was selected because it had the highest average sales during our initial analysis. 
 
 Our null hypothesis (H0) was that the two groups had equal mean county sales, while the alternative hypothesis (H1) was that their means differed. We used a significance level of 0.05. 
@@ -173,6 +172,15 @@ For question 2:
 - It calculates regional sales, performs a Welch's t-test, and compares Central Iowa with and without Polk County.
 - The program generates `question2_region_sales.png`.
 
+## Self-Reflection:
+
+**Kevin Kabasele**
+
+Throughout this project, I learned a lot about working with large datasets and using Python to analyze information. One of the biggest challenges was organizing the data and making sure everything was accurate, especially after discovering duplicate information in some of the original files. If I were to do this project again, I would spend more time preparing and checking the data earlier.
+
+For my part of the project, I focused on comparing liquor sales across Iowa counties and regions. What surprised me most was how much Polk County influenced Central Iowa's average sales. Using a t-test also helped me understand that a large difference between averages doesn't always mean the difference is statistically significant.
+
+Overall, I feel much more confident using Python, Pandas, and statistical methods than I did at the beginning of the semester. I've improved at troubleshooting problems and interpreting results rather than just getting the code to run. The assignments helped prepare me for this project, although more real-world examples of statistical testing would have been helpful.
 
 ## References/Source files:
 
