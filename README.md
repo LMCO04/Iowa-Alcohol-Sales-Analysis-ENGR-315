@@ -133,7 +133,9 @@ Another important finding was how much Polk County affected Central Iowa's avera
 ### Question 2B
 To continue on how county affects purchases, our team did a further deep dive into how different aspects of the region affects drink purchases. Using a multivariate linear regression model, we compared the effects of distance of each county to the central capital of the state, the direction that distance is, and the amount of liquor stores in each county. The way that distance from the center was found was by using a Gazetteer file that contains the longitude and latitude data for each county. The location data was then plugged into the Haversine formula seen below to convert the differences in longitude and latitude to a distance in km. The weighted regressions are seen below. From this, we can determine that From the Regression we can see that urban distance does not matter as much as it is being in the urban county itself. There is a slight downtrend between 0 and 100 but remains generally flat not counting the clear outliers which are counties with higher populations. Each model carries a very similar shape.
 <br>
+<br>
 Haversine Formula:
+<br>
 <img width="768" height="140" alt="image" src="https://github.com/user-attachments/assets/2bea277b-bd8d-408b-9692-4d62af5d181c" />
 
 Regression Plots:
@@ -155,6 +157,9 @@ The result of question 1 was partially surprising. The central region of Iowa ha
 ### Question 2: 
 Our results showed that Polk County had the highest liquor sales in Iowa, while Central Iowa had the highest regional average. However, removing Polk County caused Central Iowa's average to drop by approximately 63%, showing how much one county influenced the results. Our Welch's t-test also found no statistically significant difference between Central Iowa and the other regions (p = 0.32606). Overall, this showed us that regional sales averages can be heavily influenced by individual counties, and additional population data would help explain these differences.
 
+### Question 2B:
+From the linear regression, we found that distance from the urban center of the state does not play a major role in the number of sales. The number of stores in the county significantly affected the sales numbers of that state while the distance did not play as severe of a role. 
+
 ### Question 3:
 From the results, we can determine that on the day of the holidays, the sales were average or zero depending on whether the store was open, and the weeks leading up to the holiday had above average sales. This follows our predictions as people typically stock up on alcohol the week before the holiday and any parties they may be hosting. From the tests run, the sales on the holidays are not significantly larger than the average day but there may be a trend in the weeks before holidays.
 
@@ -174,6 +179,12 @@ For question 2:
 - The program assigns counties to five regions and excludes unknown counties.
 - It calculates regional sales, performs a Welch's t-test, and compares Central Iowa with and without Polk County.
 - The program generates `question2_region_sales.png`.
+
+For Question 2B:
+- Find and download a relevant Gazetteer file
+- Import it into the Census_data varriable
+- Import the CSV file data.
+- Run the Program
 
 ## Self-Reflection:
 
