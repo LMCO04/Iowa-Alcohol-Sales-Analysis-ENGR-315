@@ -9,7 +9,7 @@ from scipy import stats
 # ====================================
 
 # Load Data
-data = pd.read_csv("Data/Processed Data/daily_totals_2021.csv")
+data = pd.read_csv("../Data/Processed Data/daily_totals_2021.csv")
 
 # Get day of year from "ordered on" data
 data["ordered_on"] = pd.to_datetime(data["ordered_on"])

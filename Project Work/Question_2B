@@ -111,11 +111,10 @@ def county_totals(data):
     data = data.copy()
     data["county_key"] = data["county_name"].astype(str).str.upper().str.strip()
 
-   # Group by county and sum the sales dollars, liters, bottles, and count the number of unique stores
+   # Group by county and sum the sales dollars, liters, and count the number of unique stores
     totals = data.groupby("county_key").agg(
         sales_dollars=("sales_dollars", "sum"),
         sales_liters=("sales_liters", "sum"),
-        sales_bottles=("sales_bottles", "sum"),
         num_stores=("store_no", "nunique"),
     ).reset_index() #Makes dataframe a normal column again
     return totals
@@ -159,7 +158,7 @@ print(table["region"].value_counts())
 
 # Fit:  X b = y  by least squares
 
-OUTCOMES = ["sales_dollars", "sales_liters", "sales_bottles"]
+OUTCOMES = ["sales_dollars", "sales_liters"]
 
 def fit(columns, outcome):
     #Fit one outcome from the given columns. Returns (weights, R^2).
@@ -222,7 +221,7 @@ def analyze(outcome):
     # Beta weights: also divide by the standard deviation of the outcome, so they have no units
     betas = b_z[1:] / np.std(y)
 
-    print("\nStandardized weights, largest first (per 1 std dev, and unitless beta):")
+    print("\nStandardized beta weights (change in outcome for a one-standard-deviation change in input):")
     order = np.argsort(-np.abs(b_z[1:]))
     for i in order:
         print(f"  {all_inputs[i]:26s} {b_z[1 + i]:12.0f}   beta {betas[i]:+.2f}")
@@ -244,7 +243,7 @@ def plot_regression(table, columns):
     x_line = np.linspace(table["distance_km"].min(), table["distance_km"].max(), 100)
     averages = table[columns].mean()
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
 
     for i, outcome in enumerate(OUTCOMES):
         ax = axes[i]
