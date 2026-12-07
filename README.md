@@ -131,10 +131,13 @@ Another important finding was how much Polk County affected Central Iowa's avera
 
 
 ### Question 2B
-To continue on how county affects purchases, our team did a further deep dive into how different aspects of the region affects drink purchases. Using a multivariate linear regression model, we compared the effects of distance of each county to the central capital of the state, the direction that distance is, and the amount of liquor stores in each county. The weighted regressions are seen below. From this, we can determine that From the Regression we can see that urban distance does not mater as much as it is being in the urban county itself. There is a slight downtrend between 0 and 100 but remains generally flat not counting the clear outliers which are counties with higher populations. Each model carries a very similar shape.
+To continue on how county affects purchases, our team did a further deep dive into how different aspects of the region affects drink purchases. Using a multivariate linear regression model, we compared the effects of distance of each county to the central capital of the state, the direction that distance is, and the amount of liquor stores in each county. The way that distance from the center was found was by using a Gazetteer file that contains the longitude and latitude data for each county. The location data was then plugged into the Haversine formula seen below to convert the differences in longitude and latitude to a distance in km. The weighted regressions are seen below. From this, we can determine that From the Regression we can see that urban distance does not matter as much as it is being in the urban county itself. There is a slight downtrend between 0 and 100 but remains generally flat not counting the clear outliers which are counties with higher populations. Each model carries a very similar shape.
+<br>
+Haversine Formula:
+<img width="768" height="140" alt="image" src="https://github.com/user-attachments/assets/2bea277b-bd8d-408b-9692-4d62af5d181c" />
 
+Regression Plots:
 <img width="2000" height="533" alt="image" src="https://github.com/user-attachments/assets/9d7ea560-e7ed-4455-8bc4-e2a73f74bd7e" />
-
 
 ### Question 3
 Through a percent lift, T-test, and peak day analysis, it was determined that there may be a very small increase in alcohol sales in the weeks prior to holidays, however, from the T-test we can see that the difference is NOT statistically significant. When plotting the sales each day, the sales on holidays, and the daily sales during the week prior to each holiday, the holiday weeks do not appear distinct from any other weeks, and on some of the holidays the sales were zero, which likely corresponds with store closure due to the holiday. The only holiday (from the selected ones for this project) that had a significant rise in purchases was Cinco de Mayo. There were some gaps in the data, for example there was no data point for the Superbowl. The holidays that had zero sales were Independence Day, Halloween, and Thanksgiving. It is assumed that the stores were closed on these dates. When plotting the average of the holiday week (7 days leading up to the holiday) against the daily sales we can see that those data points are all above the average sales. The printed results from the code and the graphs are shown below.
@@ -184,26 +187,23 @@ Overall, I feel much more confident using Python, Pandas, and statistical method
 
 ## References/Source files:
 
-Stack Overflow: Loop through sub folders in a directory and import specified columns from .CSV files:
-https://stackoverflow.com/questions/48940448/loop-through-sub-folders-in-a-directory-and-import-specified-columns-from-csv-f
+[1] I. Я. Newb, “Loop through sub folders in a directory and import specified columns from .CSV files,” Stack Overflow, Feb. 23, 2018. Accessed: Dec. 6, 2026. [Online]. Available: https://stackoverflow.com/questions/48940448. Stack Overflow
 
-Stack Overflow: How to group columns and sum them, in a large CSV?
-https://stackoverflow.com/questions/71034664/how-to-group-columns-and-sum-them-in-a-large-csv
+[2] Emi OB, “How to group columns and sum them, in a large CSV?” Stack Overflow, Feb. 8, 2022. Accessed: Dec. 6, 2026. [Online]. Available: https://stackoverflow.com/questions/71034664. Stack Overflow
 
-Stack Overflow: How to compare (diff) two large CSV files where order does not matter
-https://stackoverflow.com/questions/76994702/how-to-compare-diff-two-large-csv-files-where-order-does-not-matter
+[3] luci5r, “How to compare (diff) two large CSV files where order does not matter,” Stack Overflow, Aug. 28, 2023. Accessed: Dec. 6, 2026. [Online]. Available: https://stackoverflow.com/questions/76994702. Stack Overflow
 
-Census.gov: Gazetteer Census Files for Question 1
-https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2021.html#list-tab-264479560
+[4] U.S. Census Bureau, “2021 Gazetteer Files.” Accessed: Dec. 6, 2026. [Online]. Available: https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2021.html#list-tab-264479560. census.gov
 
-Python Regular Expression library:
-https://docs.python.org/3/library/re.html
+[5] Python Software Foundation, “re — Regular expression operations,” Python Documentation. Accessed: Dec. 6, 2026. [Online]. Available: https://docs.python.org/3/library/re.html. Python 3.15.2 documentation
 
-The Ultimate Showdown: Whisky vs Vodka – Which is the Best?
-https://flavorycooking.com/which-is-best-whisky-or-vodka/
+[6] F. Walter, “The ultimate showdown: Whisky vs vodka – which is the best?” FlavoryCooking, Feb. 20, 2025. Accessed: Dec. 6, 2026. [Online]. Available: https://flavorycooking.com/which-is-best-whisky-or-vodka/. FlavoryCooking
 
-How to Calculate Distance Between Two Latitude-Longitude Points (WGS84): Haversine Formula, Kilometers, and Relative Accuracies Explained
-https://www.w3tutorials.net/blog/calculate-distance-between-two-latitude-longitude-points-haversine-formula/
+[7] “How to calculate distance between two latitude-longitude points (WGS84): Haversine formula, kilometers, and relative accuracies explained,” W3Tutorials.net, updated Jul. 23, 2026. Accessed: Dec. 6, 2026. [Online]. Available: https://www.w3tutorials.net/blog/calculate-distance-between-two-latitude-longitude-points-haversine-formula/. w3tutorials.net
+
+[8] V. Durvasula, “Haversine formula for calculating GPS distances,” AskPython, Oct. 2, 2026. Accessed: Dec. 6, 2026. [Online]. Available: https://www.askpython.com/python/examples/calculate-gps-distance-using-haversine-formula. AskPython
+
+[9] pandas development team, “pandas.DataFrame.groupby,” pandas Documentation. Accessed: Dec. 6, 2026. [Online]. Available: https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.groupby.html.
 
 ## Progress Report
 11/13
