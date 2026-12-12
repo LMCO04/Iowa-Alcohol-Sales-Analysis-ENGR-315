@@ -11,6 +11,8 @@ The following is an analysis of a dataset containing alcohol purchases in stores
 ### 2B. What location factors like distance from the urban capital of the state as well as store count affect purchases?
 ### 3. To what degree do celebrations/holidays affect alcohol sales in Iowa?
 
+## Disclaimer Regarding Our Data Set 
+
 ## Implementation Details
 Each purchase that was recorded on the csv file contains the date of purchase, location data, sales data, and product information.
 For the first question the location data and product information will be summed up for each county in Iowa. 
@@ -153,16 +155,19 @@ Through a percent lift, T-test, and peak day analysis, it was determined that th
 
 ## Conclusions from the Analysis
 ### Question 1: 
-The result of question 1 was partially surprising. The central region of Iowa having the most sales revenue was predicted due to it being one of the few majorly Urban regions of the generally rural state. We predicted that whiskey was going to be the most popular due to its general popularity in rural parts of America. Seeing the results of this analysis, our prediction is correct, but it is not the most popular by liquid volume which is taken over by vodka in three of the five regions. From this we can determine that although whiskey is what the population of Iowa wants to put their money into, vodka is still very popular and is drank with greater volume in most regions. This can be attributed to whiskey being generally more expensive than vodka. 
+The results of Question 1 folowed our teams prediction. The central region of Iowa having the most sales revenue was predicted due to it being one of the few majorly Urban areas of the generally rural state. We predicted that whiskey was going to be the most popular due to its general popularity in rural parts of America. Seeing the results of this analysis, our prediction is correct, but it is not the most popular by liquid volume which is taken over by vodka in three of the five regions. From this we can determine that although whiskey is what the population of Iowa wants to put their money into, vodka is still very popular and is drank with greater volume in most regions. This can be attributed to whiskey being generally more expensive than vodka. 
 
 ### Question 2: 
 Our results showed that Polk County had the highest liquor sales in Iowa, while Central Iowa had the highest regional average. However, removing Polk County caused Central Iowa's average to drop by approximately 63%, showing how much one county influenced the results. Our Welch's t-test also found no statistically significant difference between Central Iowa and the other regions (p = 0.32606). Overall, this showed us that regional sales averages can be heavily influenced by individual counties, and additional population data would help explain these differences.
 
 ### Question 2B:
-From the linear regression, we found that distance from the urban center of the state does not play a major role in the number of sales. The number of stores in the county significantly affected the sales numbers of that state while the distance did not play as severe of a role. 
+From the linear regression, we found that distance from the urban center of the state does not play a major role in the number of sales. The number of stores in the county significantly affected the sales numbers of that state while the distance did not play as severe of a role. What did end up playing a role is the number of stores in the county. There was a positive correlation between store count and number of sales per county meaning tht the more stores there were, the more sales were recorded in the area.
 
 ### Question 3:
 From the results, we can determine that on the day of the holidays, the sales were average or zero depending on whether the store was open, and the weeks leading up to the holiday had above average sales. This follows our predictions as people typically stock up on alcohol the week before the holiday and any parties they may be hosting. From the tests run, the sales on the holidays are not significantly larger than the average day but there may be a trend in the weeks before holidays.
+
+### Disclaimer
+Considering that the data set our team used for this analysis is from 2021 and alcohol is generally associated with social events, the global scene most likely played a role in the result our team gathered. COVID-19 was at its height in North America in 2021 which lead to a shutdown of the country during that time. This means that social gatherings, going out to social spaces, and celebrations were limited at the time. Considering that alcohol is purchased for social gathering, our data may not be correlated to data found in 2026, when this analysis was performed. 
 
 ## Actions Needed
 All data processed in the programs are completed using a single csv data file. If multiple files are used like in this project, functions are used to splice the csv files together.
@@ -183,8 +188,8 @@ For question 2:
 
 For Question 2B:
 - Find and download a relevant Gazetteer file
-- Import it into the Census_data varriable
-- Import the CSV file data.
+- Import it into the Census_data variable with a relevant path
+- Import the CSV file data with a relevant path
 - Run the Program
 
 ## Self-Reflection:
