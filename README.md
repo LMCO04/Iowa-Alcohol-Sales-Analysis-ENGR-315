@@ -166,20 +166,20 @@ From the linear regression, we found that distance from the urban center of the 
 ### Question 3:
 From the results, we can determine that on the day of the holidays, the sales were average or zero depending on whether the store was open, and the weeks leading up to the holiday had above average sales. This follows our predictions as people typically stock up on alcohol the week before the holiday and any parties they may be hosting. From the tests run, the sales on the holidays are not significantly larger than the average day but there may be a trend in the weeks before holidays.
 
-### Disclaimer
+### Disclaimer:
 Considering that the data set our team used for this analysis is from 2021 and alcohol is generally associated with social events, the global scene most likely played a role in the result our team gathered. COVID-19 was at its height in North America in 2021 which lead to a shutdown of the country during that time. This means that social gatherings, going out to social spaces, and celebrations were limited at the time. Considering that alcohol is purchased for social gathering, our data may not be correlated to data found in 2026, when this analysis was performed. 
 
 ## Actions Needed
 All data processed in the programs are completed using a single csv data file. If multiple files are used like in this project, functions are used to splice the csv files together.
 
-For question 1: 
+For Question 1: 
 - Open the Question_1.py
 - Import the CSV file paths in an array in the path variable and splice then together into one large CSV file. The splice can be skipped if one csv file is used.
 - Counties are sorted into 5 regions with a sixth category for any county or location that was not categorized.
 - Find a census file for the year you want to analyze and input it in the Census_data variable
 - Run the file
 
-For question 2: 
+For Question 2: 
 - Open `Project Work/Question_2.py`.
 - Run the program using `Data/Processed Data/county_totals_2021.csv`.
 - The program assigns counties to five regions and excludes unknown counties.
@@ -221,11 +221,3 @@ Overall, I feel much more confident using Python, Pandas, and statistical method
 [8] V. Durvasula, “Haversine formula for calculating GPS distances,” AskPython, Oct. 2, 2026. Accessed: Dec. 6, 2026. [Online]. Available: https://www.askpython.com/python/examples/calculate-gps-distance-using-haversine-formula. AskPython
 
 [9] pandas development team, “pandas.DataFrame.groupby,” pandas Documentation. Accessed: Dec. 6, 2026. [Online]. Available: https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.groupby.html.
-
-## Progress Report
-11/13
-Currently the team is individually working on each of the three questions. Each memebr is practicing mutliple different strategies on how to splice together the csv files as well as sort them into regions.
-Currently question 1 is complete by removing the headers and joining the csv files togther in the program. Then they are manually assigning each county to a region to answer the question. The answer to question 1 is in the "Results of the Analysis" portion of the README and the conclusions section was also updated accordingly.
-Going forward, we aim to finalize and check each question, finish question 3, and reorganize the repository files to be more consistent across questions as well as reduce clutter when navigating through the repository.
-
-The answer to question 2 was updated in Results, Conclusion, and action needed. 
