@@ -11,11 +11,21 @@ The following is an analysis of a dataset containing alcohol purchases in stores
 ### 2B. What location factors like distance from the urban capital of the state as well as store count affect purchases?
 ### 3. To what degree do celebrations/holidays affect alcohol sales in Iowa?
 
-## Disclaimer Regarding Our Data Set 
+## Data Overview and Implementation Details
+The data our team used for this analysis mentioned in the previous sections contained multiple columns of location and purchase data. This included the store name and its town, county, and fips number. For the orders themselves, each order was its own row that contained the invoice ID, alcohol type, brand, manufacturer, cost, volume, and number of bottles. A sample from this csv can be seen below. This sample seen is a filtered version of the CSV that contains only the data from each row that we used. Columns like invoice ID, fips number, store IDs were cut from this image as they were not used in this analysis. This filtering is intended to make ethe CSV easier to follow:
 
-## Implementation Details
-Each purchase that was recorded on the csv file contains the date of purchase, location data, sales data, and product information.
-For the first question the location data and product information will be summed up for each county in Iowa. 
+
+<img width="1946" height="619" alt="image" src="https://github.com/user-attachments/assets/75d11aca-5fd7-47a2-be00-531a261d315b" />
+
+
+The first question, the CSV file was read and data from each invoice was assigned to a region. From there, new lists were created within each region that contained different liquor types. The types of liquor counted for was predetermined in the following list seen below. This list set key words that the program looked for while setting parameters that prevented the program from misinterpreting words that contain similar characters. For example, gin was established to require it being its own word so that something like "ginger liquer" didn't count towards gin because it contained "gin."
+
+
+<img width="852" height="350" alt="image" src="https://github.com/user-attachments/assets/46627f00-7448-44c8-b62c-388ade13c43e" />
+
+
+With these lists established, the program added the sales data from each invoice that matched the requirements of each lists like costs and volume of liquor per sale. In the data for each region, the sales data for each liquor type was compared to one another to select the most popular liquor for each region. Then the program took the sales data from each region and liquor type and totaled it to get the overall most popular by cost and volume.
+
 For the second question. We will use the data from question 1 and find the county and region type to determine how much money was spent and what region type spends the most.
 The third question will focus mostly on the date of the data. A trend line will be created based on increase in sales per day across the entire year. Times of the year will be sorted by their holiday season associated (i.e. Christmas season in December and graduation season in June).
 Considering that there are no official "regions" of Iowa, our team grouped them by location on the map. The regions and counties are as organized as follows:
