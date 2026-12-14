@@ -4,12 +4,14 @@
 ## Motivation For This Analysis
 The following is an analysis of a dataset containing alcohol purchases in stores with Class E liquor licenses in the state of Iowa. The link to the website containing the research is conducted is:
 [State of Iowa - Iowa Liquor Sales, 2021](https://catalog.data.gov/dataset/iowa-liquor-sales-2021?from_hint=eyJxIjoiTGlxdW9yIn0%3D)
- This data was collected through inventory tracking and in-store record-keeping that is reported to the government. The contents of this file are every alcohol purchase that was made sorted by the day it was made, then by county. This information can be used to determine how citizens of Iowa spend their weekends or time celebrating, what they prefer to drink, and how much it costs them to do so. Using this information, we can answer the following questions:
+This data was collected through inventory tracking and in-store record-keeping that is reported to the government. The contents of this file are every alcohol purchase that was made sorted by the day it was made, then by county. This information can be used to determine how citizens of Iowa spend their weekends or time celebrating, what they prefer to drink, and how much it costs them to do so. Using this information, we can answer the following questions:
 
 ### 1. What type of alcohol is the most popular in each region of Iowa and what volume/cost was purchase 
 ### 2. What county spends the most money on alcohol and how does the region within the state affect the number of sales? 
 ### 2B. What location factors like distance from the urban capital of the state as well as store count affect purchases?
 ### 3. To what degree do celebrations/holidays affect alcohol sales in Iowa?
+
+Our motivation for this assignment is rooted in entertainment and speculation. Some members of our team actively indulge or know others who indulge in the occasional alcoholic beverage, so we wanted to see how people across the country enjoy the same activity.
 
 ## Data Overview and Implementation Details
 The data our team used for this analysis mentioned in the previous sections contained multiple columns of location and purchase data. This included the store name and its town, county, and fips number. For the orders themselves, each order was its own row that contained the invoice ID, alcohol type, brand, manufacturer, cost, volume, and number of bottles. A sample from this csv can be seen below. This sample seen is a filtered version of the CSV that contains only the data from each row that we used. Columns like invoice ID, fips number, store IDs were cut from this image as they were not used in this analysis. This filtering is intended to make ethe CSV easier to follow:
@@ -17,18 +19,7 @@ The data our team used for this analysis mentioned in the previous sections cont
 
 <img width="1946" height="619" alt="image" src="https://github.com/user-attachments/assets/75d11aca-5fd7-47a2-be00-531a261d315b" />
 
-
-The first question, the CSV file was read and data from each invoice was assigned to a region. From there, new lists were created within each region that contained different liquor types. The types of liquor counted for was predetermined in the following list seen below. This list set key words that the program looked for while setting parameters that prevented the program from misinterpreting words that contain similar characters. For example, gin was established to require it being its own word so that something like "ginger liquer" didn't count towards gin because it contained "gin."
-
-
-<img width="852" height="350" alt="image" src="https://github.com/user-attachments/assets/46627f00-7448-44c8-b62c-388ade13c43e" />
-
-
-With these lists established, the program added the sales data from each invoice that matched the requirements of each lists like costs and volume of liquor per sale. In the data for each region, the sales data for each liquor type was compared to one another to select the most popular liquor for each region. Then the program took the sales data from each region and liquor type and totaled it to get the overall most popular by cost and volume.
-
-For the second question. We will use the data from question 1 and find the county and region type to determine how much money was spent and what region type spends the most.
-The third question will focus mostly on the date of the data. A trend line will be created based on increase in sales per day across the entire year. Times of the year will be sorted by their holiday season associated (i.e. Christmas season in December and graduation season in June).
-Considering that there are no official "regions" of Iowa, our team grouped them by location on the map. The regions and counties are as organized as follows:
+The next step that most of our questions used was the establishment of regions in the state of Iowa using a list of counties. We looked at a map of Iowa and grouped together the counties based on their location on the map. The counties in central region were determined by Des Moines and the distance each county was from it as well as its geographic similarity. The regions and counties are as organized as follows:
    
     regions = {
     "Northwest": ["Lyon", "Osceola", "Dickinson", "Emmet", "Sioux", "O'Brien", "Clay",
@@ -55,6 +46,35 @@ Considering that there are no official "regions" of Iowa, our team grouped them 
                   "Des Moines", "Lee", "Louisa", "Muscatine", "Scott", "Johnson",
                   "Iowa", "Cedar"],
                   }
+
+### Question 1:
+The first question, the CSV file was read and data from each invoice was assigned to a region. From there, new lists were created within each region that contained different liquor types. The types of liquor counted for was predetermined in the following list seen below. This list set key words that the program looked for while setting parameters that prevented the program from misinterpreting words that contain similar characters. For example, gin was established to require it being its own word so that something like "ginger liquer" didn't count towards gin because it contained "gin."
+
+
+<img width="852" height="350" alt="image" src="https://github.com/user-attachments/assets/46627f00-7448-44c8-b62c-388ade13c43e" />
+
+
+With these lists established, the program added the sales data from each invoice that matched the requirements of each lists like costs and volume of liquor per sale. In the data for each region, the sales data for each liquor type was compared to one another to select the most popular liquor for each region. Then the program took the sales data from each region and liquor type and totaled it to get the overall most popular by cost and volume.
+
+### Question 2:
+For the second question. We will use the data from question 1 and find the county and region type to determine how much money was spent and what region type spends the most.
+
+### Question 2B:
+The second part of the second question involves a multivariate linear regression and a new data set. This is a Gazetteer file obtained from the U.S. government records. The contents of this file are the counties of each state and there longitudinal and latitudinal coordinates. A sample of that data set is shown below. This file needed to be implemented differently by adding sep="\t" to the end of the pd.read_csv function, as it contained tab separated values as opposed to comma separated values. The urban center is then determined by averaging out all of the longitude and latitude points for counties in the central region. The next step was taking the longitude and latitude data from each county and convert it into distance from the urban center. This was achieved using the haversine equation which is also seen below.
+<br>
+<br>
+Haversine Formula:
+<br>
+<img width="768" height="140" alt="image" src="https://github.com/user-attachments/assets/2bea277b-bd8d-408b-9692-4d62af5d181c" />
+
+Gazetteer File Sample:
+<img width="800" height="267" alt="Gazett" src="https://github.com/user-attachments/assets/5318e141-ea2f-4451-b1c7-d88a2a0dff77" />
+
+From there, the regression model can be formed. The variables used for this regression model are region the county is located, number of stores in each county, and finally distance from the urban center the county is located. The sales data totals were added up for each county and determined how many stores were in the area by ignoring repeated names from each sale. The table was then created by plotting the sales of each county on the y-axis and the distance away from the center on the x-axis.
+
+### Question 3:
+The third question will focus mostly on the date of the data. A trend line will be created based on increase in sales per day across the entire year. Times of the year will be sorted by their holiday season associated (i.e. Christmas season in December and graduation season in June).
+
 
 ## Results of the Analysis
 ### Question 1: 
@@ -145,11 +165,6 @@ Another important finding was how much Polk County affected Central Iowa's avera
 
 ### Question 2B
 To continue on how county affects purchases, our team did a further deep dive into how different aspects of the region affects drink purchases. Using a multivariate linear regression model, we compared the effects of distance of each county to the central capital of the state, the direction that distance is, and the amount of liquor stores in each county. The way that distance from the center was found was by using a Gazetteer file that contains the longitude and latitude data for each county. The location data was then plugged into the Haversine formula seen below to convert the differences in longitude and latitude to a distance in km. The weighted regressions are seen below. From this, we can determine that From the Regression we can see that urban distance does not matter as much as it is being in the urban county itself. There is a slight downtrend between 0 and 100 but remains generally flat not counting the clear outliers which are counties with higher populations. Each model carries a very similar shape.
-<br>
-<br>
-Haversine Formula:
-<br>
-<img width="768" height="140" alt="image" src="https://github.com/user-attachments/assets/2bea277b-bd8d-408b-9692-4d62af5d181c" />
 
 Regression Plots:
 <img width="2000" height="533" alt="image" src="https://github.com/user-attachments/assets/9d7ea560-e7ed-4455-8bc4-e2a73f74bd7e" />
