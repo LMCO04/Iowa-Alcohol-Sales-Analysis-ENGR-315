@@ -221,13 +221,22 @@ For Question 2B:
 
 ## Self-Reflection:
 
-**Kevin Kabasele**
+### Kevin Kabasele
 
 Throughout this project, I learned a lot about working with large datasets and using Python to analyze information. One of the biggest challenges was organizing the data and making sure everything was accurate, especially after discovering duplicate information in some of the original files. If I were to do this project again, I would spend more time preparing and checking the data earlier.
 
 For my part of the project, I focused on comparing liquor sales across Iowa counties and regions. What surprised me most was how much Polk County influenced Central Iowa's average sales. Using a t-test also helped me understand that a large difference between averages doesn't always mean the difference is statistically significant.
 
 Overall, I feel much more confident using Python, Pandas, and statistical methods than I did at the beginning of the semester. I've improved at troubleshooting problems and interpreting results rather than just getting the code to run. The assignments helped prepare me for this project, although more real-world examples of statistical testing would have been helpful.
+
+### Lucas Colonna
+
+   The main takeaways from this project was that freedom can often lead to difficulty finding a place to start. As more of the project was complete and direction became clearer, I found that the pace at which it was completed increased substantially. I also learned to accept that a hypothesis can be wrong. Although my linear regression disproved my theory, I learned that the outcome is equally as useful than if it were correct. 
+
+ If I were to approach this assignment differently, I would have considered global events at the time. During my team’s presentation, the moderator made it known that a potential reason our analyses were not following our hypothesizes on alcohol sales popularity and volume was due to the COVID-19 shutdown of the country during that year. That was not considered when the analyses were being performed, but most likely severely impacted the data we analyzed. If I were to do it over again, I would have used a data set from a different year, but as a question, use COVID-19 era data and compare the sales from before the shutdown, during the shutdown, and after to see how it was affected. This would make a very interesting point in the analysis, and I believe it was a missed opportunity.
+
+In conclusion, I learned much over the span of this project, whether it is about our data, or my skills as a student. I look forward to taking these skills and applying them to the problems I face in the future. 
+
 
 ## References/Source files:
 
