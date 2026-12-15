@@ -219,6 +219,13 @@ For Question 2B:
 - Import the CSV file data with a relevant path
 - Run the Program
 
+For Question 3:
+- Open Question_3.py
+- Import csv and extract "ordered_on," and "sales_liters" data
+- Make a list of "relevant" holidays
+- Run the program
+- Ensure that any data gaps or holiday week periods do not run over the edges of the data provided
+
 ## Self-Reflection:
 
 ### Kevin Kabasele
@@ -236,6 +243,15 @@ Overall, I feel much more confident using Python, Pandas, and statistical method
  If I were to approach this assignment differently, I would have considered global events at the time. During my team’s presentation, the moderator made it known that a potential reason our analyses were not following our hypothesizes on alcohol sales popularity and volume was due to the COVID-19 shutdown of the country during that year. That was not considered when the analyses were being performed, but most likely severely impacted the data we analyzed. If I were to do it over again, I would have used a data set from a different year, but as a question, use COVID-19 era data and compare the sales from before the shutdown, during the shutdown, and after to see how it was affected. This would make a very interesting point in the analysis, and I believe it was a missed opportunity.
 
 In conclusion, I learned much over the span of this project, whether it is about our data, or my skills as a student. I look forward to taking these skills and applying them to the problems I face in the future. 
+
+
+### Abigail Molloy
+
+The process of this project was fairly straightforward, after processing the data initially it was not terribly difficult to complete the analysis of our three questions. These were a few issues I ran into throughout the process but each one was straightforward to diagnose and fix, for example when I realized that the sales on the actual holiday dates were likely zeros due to store closures. 
+
+One thing that I would do differently would be to do more research on what types of stores are included in this data and what their hours are to see if there is a more accurate was to compare holiday weeks to regular weeks, as the similarity in sales could be partially contributed to the reduced store hours. I think there may also be a more clean way of graphing the data than the approach that I took. 
+
+I do feel better about my skills after completing this project. The most difficult component of this class for me was loading and parsing the data and navigating the data paths. The logic of answering the questions was interesting but fairly intuitive. I think that semester was difficult for me due to some personal health challenges but I am happy with the amount of work I was able to put forwards. The only thing that I wish I had more guidance in would be the data paths and file parsing. I still feel a bit lost on that but with access to the internet this is a challenge I will be able to overcome in the future.
 
 
 ## References/Source files:
